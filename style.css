@@ -1,126 +1,113 @@
-/* ===== Global Styles ===== */
+/* ===== Reset ===== */
 * {
+    margin: 0;
+    padding: 0;
     box-sizing: border-box;
 }
 
+/* ===== Base Styling ===== */
 body {
-    font-family: 'Segoe UI', Tahoma, sans-serif;
-    margin: 0;
-    background: linear-gradient(135deg, #eef2ff, #f9fafb);
+    font-family: "Georgia", "Times New Roman", serif;
+    background: #f4f7fb;
     color: #1f2937;
+    line-height: 1.6;
 }
 
 /* ===== Header ===== */
 header {
-    background: linear-gradient(90deg, #4f46e5, #6366f1);
-    color: white;
-    padding: 25px 15px;
-    text-align: center;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    background: linear-gradient(90deg, #1e3a8a, #2563eb);
+    color: #ffffff;
+    padding: 25px 40px;
+    border-bottom: 4px solid #1e40af;
 }
 
 header h1 {
-    margin: 0;
     font-size: 28px;
+    font-weight: bold;
 }
 
 header h2 {
-    margin-top: 8px;
-    font-weight: 400;
     font-size: 16px;
+    font-weight: normal;
+    margin-top: 6px;
     opacity: 0.95;
 }
 
-/* ===== Weeks Section ===== */
+/* ===== Layout ===== */
 .weeks-container {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-    gap: 15px;
-    width: 90%;
-    margin: 30px auto;
+    width: 26%;
+    float: left;
+    background: #ffffff;
+    border-right: 2px solid #dbeafe;
+    min-height: calc(100vh - 120px);
+    padding: 25px;
 }
 
-/* Week Cards */
+/* ===== Week Index (Elegant List) ===== */
 .week-box {
-    background: white;
-    padding: 18px 10px;
-    text-align: center;
-    border-radius: 14px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    font-size: 16px;
     cursor: pointer;
-    font-size: 17px;
-    font-weight: 500;
-    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
-    transition: all 0.3s ease;
-    position: relative;
-    overflow: hidden;
-}
-
-.week-box::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(135deg, #4f46e5, #6366f1);
-    opacity: 0;
-    transition: 0.3s;
-    z-index: 0;
-}
-
-.week-box:hover::before {
-    opacity: 1;
+    border-left: 4px solid transparent;
+    transition: all 0.25s ease;
+    background: #f9fafb;
+    border-radius: 4px;
 }
 
 .week-box:hover {
-    color: white;
-    transform: translateY(-6px) scale(1.03);
-}
-
-.week-box span {
-    position: relative;
-    z-index: 1;
+    background: #e0e7ff;
+    border-left: 4px solid #2563eb;
+    padding-left: 16px;
 }
 
 /* ===== Content Viewer ===== */
 #content-viewer {
-    width: 92%;
-    margin: 20px auto 40px;
-    background: white;
-    padding: 25px;
-    border-radius: 16px;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+    width: 74%;
+    float: left;
+    padding: 30px 45px;
+    background: #f4f7fb;
 }
 
 #week-title {
-    text-align: center;
-    margin-bottom: 15px;
-    font-size: 22px;
-    color: #4f46e5;
+    font-size: 24px;
+    font-weight: bold;
+    color: #1e3a8a;
+    margin-bottom: 18px;
+    border-bottom: 2px solid #93c5fd;
+    padding-bottom: 6px;
 }
 
-/* ===== Iframe ===== */
+/* ===== Iframe Viewer ===== */
 iframe {
     width: 100%;
     height: 650px;
-    border: 1px solid #e5e7eb;
-    border-radius: 10px;
-    background: #f9fafb;
+    border: 2px solid #c7d2fe;
+    border-radius: 8px;
+    background: #ffffff;
 }
 
 /* ===== Download Button ===== */
 .download-btn {
-    display: block;
-    width: fit-content;
-    margin: 20px auto 0;
-    padding: 12px 26px;
-    background: linear-gradient(90deg, #22c55e, #16a34a);
-    color: white;
-    text-decoration: none;
+    display: inline-block;
+    margin-top: 22px;
+    padding: 10px 22px;
+    font-size: 15px;
     font-weight: 500;
-    border-radius: 10px;
-    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+    background: #2563eb;
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 6px;
     transition: 0.3s;
 }
 
 .download-btn:hover {
-    transform: scale(1.05);
-    background: linear-gradient(90deg, #16a34a, #15803d);
+    background: #1e40af;
+}
+
+/* ===== Clear Float ===== */
+body::after {
+    content: "";
+    display: block;
+    clear: both;
 }
